@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title_extra %} — Generator{% endblock %}
+{% block content %}
+<h1 class="mb">Password Generator</h1>
+<div class="card">
+    <form method="POST">
+        <label for="length">Length</label>
+        <input type="number" id="length" name="length" value="{{ length }}" min="8" max="128">
+        <div class="check-row"><input type="checkbox" id="uppercase" name="uppercase" {% if use_upper %}checked{% endif %}><label for="uppercase" style="margin:0;">Uppercase (A-Z)</label></div>
+        <div class="check-row"><input type="checkbox" id="lowercase" name="lowercase" {% if use_lower %}checked{% endif %}><label for="lowercase" style="margin:0;">Lowercase (a-z)</label></div>
+        <div class="check-row"><input type="checkbox" id="digits" name="digits" {% if use_digits %}checked{% endif %}><label for="digits" style="margin:0;">Digits (0-9)</label></div>
+        <div class="check-row"><input type="checkbox" id="special" name="special" {% if use_special %}checked{% endif %}><label for="special" style="margin:0;">Special (!@#$%...)</label></div>
+        <button type="submit" class="btn btn-primary mt">Generate</button>
+    </form>
+    {% if generated %}
+    <div class="mt">
+        <label>Generated Password</label>
+        <div class="pw-display" style="font-size:1.1rem;">{{ generated }}</div>
+        <p class="text-muted mt" style="font-size:0.8rem;">Copy this manually — clipboard API is not available in disconnected environments.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

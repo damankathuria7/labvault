@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title_extra %} — Audit Log{% endblock %}
+{% block content %}
+<h1 class="mb">Audit Log</h1>
+<div class="card">
+    <table>
+        <thead><tr><th>Time (epoch)</th><th>User</th><th>Action</th><th>Target</th><th>IP</th></tr></thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td class="text-muted">{{ log.timestamp | int }}</td>
+                <td>{{ log.username }}</td>
+                <td>{{ log.action }}</td>
+                <td>{{ log.target or '—' }}</td>
+                <td class="text-muted">{{ log.ip_address or '—' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

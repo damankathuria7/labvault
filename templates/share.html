@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title_extra %} — Share{% endblock %}
+{% block content %}
+<h1 class="mb">Share: {{ cred.service_name }}</h1>
+<div class="card">
+    <form method="POST">
+        <label for="user_id">Grant Access To</label>
+        <select id="user_id" name="user_id" required>
+            <option value="">Select user...</option>
+            {% for u in users %}
+            <option value="{{ u.id }}">{{ u.username }} ({{ u.role }})</option>
+            {% endfor %}
+        </select>
+        <div class="check-row">
+            <input type="checkbox" id="can_edit" name="can_edit">
+            <label for="can_edit" style="margin:0;">Allow editing</label>
+        </div>
+        <div class="flex mt">
+            <button type="submit" class="btn btn-primary">Grant Access</button>
+            <a href="{{ url_for('view_entry', cred_id=cred.id) }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

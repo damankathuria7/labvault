@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title_extra %} — Add Entry{% endblock %}
+{% block content %}
+<h1 class="mb">Add Credential</h1>
+<div class="card">
+    <form method="POST">
+        <label for="service_name">Service Name</label>
+        <input type="text" id="service_name" name="service_name" placeholder="e.g. Lab Switch SSH" required>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="e.g. admin" required autocomplete="off">
+        <label for="password">Password</label>
+        <div class="flex mb">
+            <input type="password" id="password" name="password" required style="margin:0;flex:1;" autocomplete="new-password">
+            <button type="button" class="btn btn-secondary" onclick="togglePw('password')">Show</button>
+        </div>
+        <label for="category">Category</label>
+        <input type="text" id="category" name="category" value="General" placeholder="e.g. Network, Server, Application">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" placeholder="Optional notes..."></textarea>
+        <div class="flex mt">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="{{ url_for('vault') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+<script>
+function togglePw(id) {
+    const el = document.getElementById(id);
+    el.type = el.type === 'password' ? 'text' : 'password';
+}
+</script>
+{% endblock %}

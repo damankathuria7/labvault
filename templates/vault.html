@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title_extra %} — Vault{% endblock %}
+{% block content %}
+<div class="flex-between mb">
+    <h1>&#128273; Credential Vault</h1>
+    <a href="{{ url_for('add_entry') }}" class="btn btn-primary">+ Add Entry</a>
+</div>
+
+<div class="card mb">
+    <form method="GET" class="flex">
+        <input type="text" name="q" placeholder="Search services or usernames..." value="{{ search }}" style="margin:0;flex:1;">
+        <select name="cat" style="margin:0;width:auto;">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+            <option value="{{ cat }}" {% if cat == selected_cat %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-secondary">Filter</button>
+    </form>
+</div>
+
+{% if credentials %}
+<div class="card">
+    <table>
+        <thead>
+            <tr><th>Service</th><th>Username</th><th>Category</th><th>Created By</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for c in credentials %}
+            <tr>
+                <td><a href="{{ url_for('view_entry', cred_id=c.id) }}">{{ c.service_name }}</a></td>
+                <td>{{ c.username }}</td>
+                <td>{{ c.category }}</td>
+                <td class="text-muted">{{ c.creator }}</td>
+                <td><a href="{{ url_for('view_entry', cred_id=c.id) }}" class="btn btn-secondary" style="padding:0.3rem 0.7rem;font-size:0.8rem;">View</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="card">
+    <p class="text-muted">No credentials found. <a href="{{ url_for('add_entry') }}">Add your first entry</a>.</p>
+</div>
+{% endif %}
+{% endblock %}

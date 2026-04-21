@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title_extra %} — Edit{% endblock %}
+{% block content %}
+<h1 class="mb">Edit: {{ cred.service_name }}</h1>
+<div class="card">
+    <form method="POST">
+        <label for="service_name">Service Name</label>
+        <input type="text" id="service_name" name="service_name" value="{{ cred.service_name }}" required>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" value="{{ cred.username }}" required autocomplete="off">
+        <label for="password">Password</label>
+        <div class="flex mb">
+            <input type="text" id="password" name="password" value="{{ password }}" required style="margin:0;flex:1;" autocomplete="new-password">
+            <button type="button" class="btn btn-secondary" onclick="togglePw('password')">Hide</button>
+        </div>
+        <label for="category">Category</label>
+        <input type="text" id="category" name="category" value="{{ cred.category }}">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes">{{ notes }}</textarea>
+        <div class="flex mt">
+            <button type="submit" class="btn btn-primary">Update</button>
+            <a href="{{ url_for('view_entry', cred_id=cred.id) }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+<script>
+function togglePw(id) {
+    const el = document.getElementById(id);
+    if (el.type === 'text') { el.type = 'password'; } else { el.type = 'text'; }
+}
+</script>
+{% endblock %}

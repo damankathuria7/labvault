@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title_extra %} — Login{% endblock %}
+{% block content %}
+<div style="max-width:400px;margin:4rem auto;">
+    <div class="card">
+        <h2>&#128274; LabVault Login</h2>
+        <p class="text-muted mb">Offline Password Manager</p>
+        <form method="POST">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required autofocus autocomplete="username">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">Log In</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

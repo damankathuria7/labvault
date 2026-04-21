@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title_extra %} — Admin{% endblock %}
+{% block content %}
+<h1 class="mb">User Management</h1>
+
+<div class="card mb">
+    <h2 style="font-size:1rem;margin-bottom:0.75rem;">Add User</h2>
+    <form method="POST" action="{{ url_for('admin_add_user') }}" class="flex" style="flex-wrap:wrap;">
+        <input type="text" name="username" placeholder="Username" required style="margin:0;flex:1;min-width:150px;" autocomplete="off">
+        <input type="password" name="password" placeholder="Password" required style="margin:0;flex:1;min-width:150px;" autocomplete="new-password">
+        <select name="role" style="margin:0;width:auto;">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Create</button>
+    </form>
+</div>
+
+<div class="card">
+    <table>
+        <thead><tr><th>Username</th><th>Role</th><th>Created</th><th>Last Login</th><th></th></tr></thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.username }}</td>
+                <td>{{ u.role }}</td>
+                <td class="text-muted">{{ u.created_at | int }}</td>
+                <td class="text-muted">{{ u.last_login | int if u.last_login else 'Never' }}</td>
+                <td>
+                    {% if u.id != session.get('user_id') %}
+                    <form method="POST" action="{{ url_for('admin_delete_user', user_id=u.id) }}" style="display:inline;" onsubmit="return confirm('Delete user {{ u.username }}?');">
+                        <button type="submit" class="btn btn-danger" style="padding:0.3rem 0.7rem;font-size:0.8rem;">Delete</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

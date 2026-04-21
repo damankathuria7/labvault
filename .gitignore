@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+vault.db
+.vault_key
+packages/
+*.egg-info/
+dist/
+build/
+.env
